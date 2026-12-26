@@ -43,7 +43,7 @@ python app.py
 
 Then open http://127.0.0.1:8050
 
-Run the tests with `python -m unittest`.
+Run the 25 tests with `python -m unittest -v`. The list of test cases and results is in [TEST_CASES.md](TEST_CASES.md).
 
 ## Files
 
@@ -53,7 +53,7 @@ Run the tests with `python -m unittest`.
 | `model.py` | Trains the model and predicts |
 | `database.py` | Saves, lists and deletes predictions |
 | `templates/`, `static/` | HTML pages and CSS |
-| `test_app.py` | Tests |
+| `test_app.py`, `TEST_CASES.md` | The 25 tests and their results |
 
 ## Limits
 
