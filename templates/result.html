@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Result for {{ name }}</h1>
+<div class="result {{ 'high' if result else 'low' }}">
+  {% if result %}The model predicts: diabetes{% else %}The model predicts: no diabetes{% endif %}
+</div>
+<p>The model was right for {{ scores.test_accuracy }}% of the test records, and missed about half of the people with diabetes.
+   Only a doctor can tell whether someone has diabetes.</p>
+<table>
+  {% for field in fields %}
+  <tr><th scope="row">{{ field[1] }}</th><td>{{ values[field[0]] }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{{ url_for('home') }}">New prediction</a> or <a href="{{ url_for('history') }}">see the history</a></p>
+{% endblock %}

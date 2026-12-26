@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check the values</h1>
+<p>Fill in the form and the model predicts whether the values look like diabetes.</p>
+
+{% if errors %}
+<div class="errors" role="alert">
+  {% for error in errors %}<p>{{ error }}</p>{% endfor %}
+</div>
+{% endif %}
+
+<form method="post" class="card">
+  <div class="field wide">
+    <label for="name">Name</label>
+    <input id="name" name="name" maxlength="50" value="{{ form.get('name', '') }}" required>
+  </div>
+  {% for column, label, low, high, step, help in fields %}
+  <div class="field">
+    <label for="{{ column }}">{{ label }}</label>
+    <input id="{{ column }}" name="{{ column }}" type="number" min="{{ low }}" max="{{ high }}"
+           step="{{ step }}" value="{{ form.get(column, '') }}" aria-describedby="{{ column }}-help" required>
+    <small id="{{ column }}-help">{{ help }}</small>
+  </div>
+  {% endfor %}
+  <button class="wide">Predict</button>
+</form>
+{% endblock %}

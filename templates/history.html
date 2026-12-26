@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>History</h1>
+{% if predictions %}
+<div class="scroll">
+<table>
+  <tr><th>Date</th><th>Name</th><th>Glucose</th><th>BMI</th><th>Age</th><th>Prediction</th><th></th></tr>
+  {% for p in predictions %}
+  <tr>
+    <td>{{ p.created_at }}</td><td>{{ p.name }}</td><td>{{ p.Glucose }}</td><td>{{ p.BMI }}</td><td>{{ p.Age }}</td>
+    <td>{{ "Diabetes" if p.result else "No diabetes" }}</td>
+    <td>
+      <form method="post" action="{{ url_for('delete', prediction_id=p.id) }}">
+        <button class="small" aria-label="Delete the prediction for {{ p.name }}">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% else %}
+<p>No predictions yet. <a href="{{ url_for('home') }}">Make the first one</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>About the model</h1>
+<p>The model is a support vector machine. It learned from 614 records and was tested on 154 other records.
+   All records are from women aged 21 or older.</p>
+<table>
+  <tr><th scope="row">Accuracy on training data</th><td>{{ scores.train_accuracy }}%</td></tr>
+  <tr><th scope="row">Accuracy on test data</th><td>{{ scores.test_accuracy }}%</td></tr>
+  <tr><th scope="row">People with diabetes it found (test data)</th><td>{{ scores.test_recall }}%</td></tr>
+</table>
+<p>Always answering "no diabetes" would be right for about 65% of the records.</p>
+{% endblock %}
